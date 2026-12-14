@@ -39,7 +39,7 @@ fn main() {
         parse_subcommands(&args);
     }
 
-    start_leftwm();
+    start_leftway();
 }
 
 /// Executes a subcommand.
@@ -129,7 +129,7 @@ fn parse_subcommands(args: &LeftwmArgs) -> ! {
 /// Sets some relevant environment variables for leftwm
 fn set_env_vars() {
     unsafe {
-        env::set_var("XDG_CURRENT_DESKTOP", "LeftWM");
+        env::set_var("XDG_CURRENT_DESKTOP", "LeftWay");
     }
 
     // Fix for Java apps so they repaint correctly
@@ -157,7 +157,7 @@ fn get_current_exe() -> std::path::PathBuf {
 }
 
 /// The main-entry-point. The leftwm-session is prepared here
-fn start_leftwm() {
+fn start_leftway() {
     let current_exe = get_current_exe();
 
     set_env_vars();

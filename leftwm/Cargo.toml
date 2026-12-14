@@ -85,9 +85,9 @@ x11rb-display-server = { path = "../display-servers/x11rb-display-server", versi
 tempfile = "3.2.0"
 
 [features]
-default = ["journald-log", "lefthk", "xlib", "x11rb", "leftwm-watchdog"]
+default = ["journald-log", "lefthk", "xlib", "x11rb", "leftwm-watchdog", "smithay"]
 lefthk = ["dep:lefthk-core"]
-smithay = ["dep:smithay-display-server", "wayland"]
+smithay = ["dep:smithay-display-server", "leftway-watchdog", "wayland"]
 
 # marks the fact that we're building for x11 in general
 x11 = []

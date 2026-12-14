@@ -17,10 +17,19 @@
   ];
 
   virtualisation.diskImage = "./.nixos-vm/${config.system.name}.qcow2";
+  virtualisation.qemu.options = [
+    "-vga virtio"
+    "-display gtk,gl=on"
+  ];
 
   users.users.leftwm = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [
+      "wheel"
+      "video"
+      "render"
+      "input"
+    ];
     initialPassword = "";
     home = "/home/leftwm";
   };
@@ -32,23 +41,31 @@
 
   environment.systemPackages = with pkgs; [
     alacritty
+    foot # lightweight wayland terminal as fallback
+    cage # minimal wayland kiosk compositor, useful for testing
+    weston # reference compositor, good sanity check
+    wayland-utils # wayland-info etc.
+    drm_info # inspect DRM/KMS devices
+    usbutils
+    pciutils
   ];
 
+  # Enable DRM/KMS
+  boot.kernelParams = [ "drm.debug=0" ];
+  # hardware.opengl = {
+  #   enable = true;
+  #   driSupport = true;
+  # };
+
   programs.git.enable = true;
-  services = {
-    openssh.enable = true;
-    spice-vdagentd.enable = true;
-    qemuGuest.enable = true;
 
-    xserver = {
-      videoDrivers = [ "qxl" ];
-      enable = true;
+  # Drop to TTY autologin, no display manager
+  services.getty.autologinUser = "leftwm";
 
-      desktopManager.xterm.enable = false;
-      windowManager.leftwm.enable = true;
-    };
-    displayManager.autoLogin.enable = true;
-    displayManager.autoLogin.user = "leftwm";
-  };
+  services.openssh.enable = true;
+  services.spice-vdagentd.enable = true;
+  services.qemuGuest.enable = true;
 
+  # Disable X entirely
+  services.xserver.enable = false;
 }
