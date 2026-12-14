@@ -18,10 +18,6 @@ default-members = [
 
 resolver = "2"
 
-[workspace.package]
-edition = "2024"
-rust-version = "1.88.0" # MSRV MINIMUM SUPPORTED RUST VERSION
-
 [profile.optimized]
 inherits = "release"
 codegen-units = 1
